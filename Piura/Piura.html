@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ciudad de Piura</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background-color: #fff7f0;
+        color: #333;
+      }
+
+      header {
+        background-color: orange;
+        color: white;
+        text-align: center;
+        padding: 20px;
+      }
+
+      nav {
+        background-color: #ffb84d;
+        padding: 10px;
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        padding: 0;
+        margin: 0;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: #fff;
+        font-weight: bold;
+        padding: 8px 15px;
+        border-radius: 5px;
+        transition: all 1s ease;
+      }
+
+      nav a:hover {
+        border: 2px solid white;
+        background-color: rgba(255, 255, 255, 0.2);
+      }
+
+      section {
+        padding: 20px;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .contenido {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .contenido img {
+        width: 220px;
+        height: auto;
+        border-radius: 10px;
+      }
+
+      button {
+        background-color: orange;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        cursor: pointer;
+        border-radius: 5px;
+      }
+
+      button:hover {
+        background-color: #e69500;
+      }
+
+      footer {
+        text-align: center;
+        padding: 10px;
+        background-color: #ff9900;
+        color: white;
+      }
+    </style>
+    <link rel="stylesheet" href="../index.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="navbar-links">
+        <a href="../Puno/Puno.html">Puno</a>
+        <a href="../Cusco/Cusco.html">Cusco</a>
+        <a href="../Moquegua/Moquegua.html">Moquegua</a>
+        <a href="../Piura/Piura.html">Tacna</a>
+        <a href="../Arequipa/Arequipa.html">Arequipa</a>
+        <a href="../Lima/Lima.html">Lima</a>
+      </div>
+    </nav>
+    <header>
+      <h1>Bienvenidos a Piura</h1>
+      <p>La Ciudad del Eterno Calor</p>
+    </header>
+
+    <nav>
+      <ul>
+        <li><a href="#historia">Historia</a></li>
+        <li><a href="#turismo">Turismo</a></li>
+        <li><a href="#gastronomia">Gastronomía</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <section id="historia">
+        <div class="contenido">
+          <div>
+            <h2>Historia</h2>
+            <p>
+              Piura fue la primera ciudad fundada por los españoles en
+              Sudamérica en 1532, conocida por su tradición y cultura.
+            </p>
+          </div>
+          <img src="img/historia-de-piura.jpg" alt="Historia de Piura" />
+        </div>
+      </section>
+
+      <section id="turismo">
+        <div class="contenido">
+          <div>
+            <h2>Turismo</h2>
+            <p>
+              Playas como Máncora, Colán y Los Órganos son muy visitadas, además
+              de su Plaza de Armas y la Catedral.
+            </p>
+          </div>
+          <img src="img/Turismo-en-Piura.jpg" alt="Turismo en Piura" />
+        </div>
+      </section>
+
+      <section id="gastronomia">
+        <div class="contenido">
+          <div>
+            <h2>Gastronomía</h2>
+            <p>La Gastronomía Peruana es muy variada:</p>
+            <p>
+              Platos típicos como el seco de chavelo, la malarrabia y el ceviche
+              piurano son parte de su identidad.
+            </p>
+            <p>
+              Bebidas ancestrales como la chicha de jora, chicha de algarrobo
+            </p>
+            <button id="btn-info">Dato Curioso</button>
+          </div>
+          <img src="img/Gastronomia-de-Piura.jpg" alt="Gastronomía de Piura" />
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 - Conoce más sobre Piura</p>
+    </footer>
+
+    <script>
+      document
+        .getElementById("btn-info")
+        .addEventListener("click", function () {
+          alert(
+            "Máncora es la única playa peruana con piscina natural. Cuando baja la marea, se forman piscinas naturales perfectas para bañarse, algo poco común en otras costas del Perú."
+          );
+        });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agencia Cusco</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="../index.css" />
+  </head>
+  <body>
+    <!-- Encabezado -->
+    <nav class="navbar">
+      <div class="navbar-links">
+        <a href="../Puno/Puno.html">Puno</a>
+        <a href="../Cusco/Cusco.html">Cusco</a>
+        <a href="../Moquegua/Moquegua.html">Moquegua</a>
+        <a href="../Piura/Piura.html">Tacna</a>
+        <a href="../Arequipa/Arequipa.html">Arequipa</a>
+        <a href="../Lima/Lima.html">Lima</a>
+      </div>
+    </nav>
+    <header>
+      <h1>Agencia Cusco</h1>
+      <nav>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#destinos">Destinos</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Sección de inicio -->
+    <section id="inicio" class="banner">
+      <h2>Descubre la magia de Cusco</h2>
+      <p>Viajes inolvidables a Machu Picchu, Valle Sagrado y más.</p>
+      <button onclick="mostrarMensaje()">Reserva ahora</button>
+    </section>
+
+    <!-- Destinos -->
+    <section id="destinos">
+      <h2>Destinos Populares</h2>
+      <div class="galeria">
+        <div class="card">
+          <img
+            src="https://cdn.pixabay.com/photo/2017/09/21/21/35/machu-picchu-2773629_1280.jpg"
+            alt="Machu Picchu"
+          />
+          <h3>Machu Picchu</h3>
+          <p>Una de las maravillas del mundo moderno.</p>
+        </div>
+        <div class="card">
+          <img
+            src="https://thumbs.dreamstime.com/b/plaza-de-armas-cusco-per%C3%BA-96872009.jpg"
+            alt="Plaza de Armas"
+          />
+          <h3>Plaza de Armas</h3>
+          <p>Centro histórico y cultural de Cusco.</p>
+        </div>
+        <div class="card">
+          <img
+            src="https://tse3.mm.bing.net/th/id/OIP.ut0cnapEWMVFRVGDwuMFcwHaFE?rs=1&pid=ImgDetMain&o=7&rm=3"
+            alt="Valle Sagrado"
+          />
+          <h3>Valle Sagrado</h3>
+          <p>Paisajes andinos y tradiciones únicas.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto">
+      <h2>Contáctanos</h2>
+      <form>
+        <input type="text" placeholder="Nombre" required />
+        <input type="email" placeholder="Correo" required />
+        <textarea placeholder="Mensaje" required></textarea>
+        <button type="submit">Enviar</button>
+      </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2025 Cusco - Todos los derechos reservados</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
