@@ -1,173 +1,325 @@
 <!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ciudad de Piura</title>
-    <style>
-      body {
-        font-family: Arial, sans-serif;
-        margin: 0;
-        background-color: #fff7f0;
-        color: #333;
-      }
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ciudad de Piura</title>
+<link rel="stylesheet" href="../index.css" />
 
-      header {
-        background-color: orange;
-        color: white;
-        text-align: center;
-        padding: 20px;
-      }
+<style>
 
-      nav {
-        background-color: #ffb84d;
-        padding: 10px;
-      }
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    color: #333;
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.82)),
+        url('img/fondo-de-piura.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
 
-      nav ul {
-        list-style: none;
-        display: flex;
-        justify-content: center;
-        gap: 20px;
-        padding: 0;
-        margin: 0;
-      }
+header {
+    background-image: url('img/fondo-de-piura.jpg');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+    position: relative;
+}
+header::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(255, 140, 0, 0.4);
+}
+header h1 {
+    position: relative;
+    font-size: 3em;
+    z-index: 1;
+}
 
-      nav a {
-        text-decoration: none;
-        color: #fff;
-        font-weight: bold;
-        padding: 8px 15px;
-        border-radius: 5px;
-        transition: all 1s ease;
-      }
+#btnMenu {
+    display: none;
+    background: #ff7f00;
+    color: white;
+    font-size: 1.6em;
+    border: none;
+    padding: 12px 20px;
+    cursor: pointer;
+    width: 100%;
+}
 
-      nav a:hover {
-        border: 2px solid white;
-        background-color: rgba(255, 255, 255, 0.2);
-      }
+/* ===== NAVEGACIÓN ===== */
+nav {
+    display: flex;
+    justify-content: center;
+    background-color: #ff7f00;
+    padding: 15px;
+    gap: 50px;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+nav a:hover {
+    text-decoration: underline;
+}
 
-      section {
-        padding: 20px;
-        border-bottom: 1px solid #ddd;
-      }
+/* ===== GRID PRINCIPAL ===== */
+main {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    padding: 40px;
+}
+section {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+aside {
+    background: #ffe0b3;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+}
 
-      .contenido {
-        display: flex;
-        align-items: center;
-        gap: 20px;
-      }
+img.responsiva {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
 
-      .contenido img {
-        width: 220px;
-        height: auto;
-        border-radius: 10px;
-      }
+.caja {
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, orange 60%, darkorange 100%);
+    color: white;
+    font-size: 4em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    animation: brillar 2s ease-in-out infinite alternate;
+    margin: 25px auto;
+    box-shadow: 0 0 25px rgba(255,140,0,0.7);
+}
+@keyframes brillar {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.13); }
+}
 
-      button {
-        background-color: orange;
-        color: white;
-        border: none;
-        padding: 10px 15px;
-        cursor: pointer;
-        border-radius: 5px;
-      }
+/* ===== BOTÓN ===== */
+.boton {
+    background: teal;
+    color: white;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.4s, transform 0.3s;
+}
+.boton:hover {
+    background: coral;
+    transform: scale(1.1);
+}
 
-      button:hover {
-        background-color: #e69500;
-      }
+#overlay {
+    display: none;
+    position: fixed;
+    top:0; left:0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.55);
+    z-index: 10;
+}
 
-      footer {
-        text-align: center;
-        padding: 10px;
-        background-color: #ff9900;
-        color: white;
-      }
-    </style>
-    <link rel="stylesheet" href="../index.css" />
-  </head>
-  <body>
-    <nav class="navbar">
+#modal {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 330px;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    text-align: center;
+    z-index: 11;
+    box-shadow: 0 0 20px rgba(0,0,0,0.4);
+}
+#modal button {
+    margin-top: 15px;
+    background: #ff7f00;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+}
+
+/* ===== MEDIA QUERY ===== */
+@media (max-width: 700px) {
+    nav {
+        display: none;
+        flex-direction: column;
+    }
+    #btnMenu {
+        display: block;
+    }
+    main {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+
+<body>
+    <nav
+      class="navbar"
+      aria-label="Navegación principal"
+      title="Menú de ciudades"
+    >
       <div class="navbar-links">
+        <a href="../index.html">Inicio</a>
         <a href="../Puno/Puno.html">Puno</a>
         <a href="../Cusco/Cusco.html">Cusco</a>
         <a href="../Moquegua/Moquegua.html">Moquegua</a>
-        <a href="../Piura/Piura.html">Tacna</a>
+        <a href="../Piura/Piura.html">Piura</a>
         <a href="../Arequipa/Arequipa.html">Arequipa</a>
         
       </div>
     </nav>
-    <header>
-      <h1>Bienvenidos a Piura</h1>
-      <p>La Ciudad del Eterno Calor</p>
-    </header>
 
-    <nav>
-      <ul>
-        <li><a href="#historia">Historia</a></li>
-        <li><a href="#turismo">Turismo</a></li>
-        <li><a href="#gastronomia">Gastronomía</a></li>
-      </ul>
-    </nav>
+<header>
+    <h1>Bienvenidos a Piura</h1>
+</header>
 
-    <main>
-      <section id="historia">
-        <div class="contenido">
-          <div>
-            <h2>Historia</h2>
-            <p>
-              Piura fue la primera ciudad fundada por los españoles en
-              Sudamérica en 1532, conocida por su tradición y cultura.
-            </p>
-          </div>
-          <img src="img/historia-de-piura.jpg" alt="Historia de Piura" />
-        </div>
-      </section>
+<!-- MENÚ HAMBURGUESA -->
+<button id="btnMenu">☰ Menú</button>
 
-      <section id="turismo">
-        <div class="contenido">
-          <div>
-            <h2>Turismo</h2>
-            <p>
-              Playas como Máncora, Colán y Los Órganos son muy visitadas, además
-              de su Plaza de Armas y la Catedral.
-            </p>
-          </div>
-          <img src="img/Turismo-en-Piura.jpg" alt="Turismo en Piura" />
-        </div>
-      </section>
+<!-- MENÚ PRINCIPAL -->
+<nav>
+    <a href="#historia">Historia</a>
+    <a href="#turismo">Turismo</a>
+</nav>
 
-      <section id="gastronomia">
-        <div class="contenido">
-          <div>
-            <h2>Gastronomía</h2>
-            <p>La Gastronomía Peruana es muy variada:</p>
-            <p>
-              Platos típicos como el seco de chavelo, la malarrabia y el ceviche
-              piurano son parte de su identidad.
-            </p>
-            <p>
-              Bebidas ancestrales como la chicha de jora, chicha de algarrobo
-            </p>
-            <button id="btn-info">Dato Curioso</button>
-          </div>
-          <img src="img/Gastronomia-de-Piura.jpg" alt="Gastronomía de Piura" />
-        </div>
-      </section>
-    </main>
 
-    <footer>
-      <p>&copy; 2025 - Conoce más sobre Piura</p>
-    </footer>
+<main>
 
-    <script>
-      document
-        .getElementById("btn-info")
-        .addEventListener("click", function () {
-          alert(
-            "Máncora es la única playa peruana con piscina natural. Cuando baja la marea, se forman piscinas naturales perfectas para bañarse, algo poco común en otras costas del Perú."
-          );
-        });
-    </script>
-  </body>
+    <section id="historia">
+        <h2>Historia</h2>
+        <p>Piura es una de las ciudades más antiguas del Perú.</p>
+
+        <img class="responsiva"
+             srcset="img/historia-pequena.jpg 480w, img/historia-de-piura.jpg 800w"
+             sizes="(max-width: 600px) 480px, 800px"
+             src="img/historia-de-piura.jpg" alt="Historia de Piura">
+
+        <!-- VIDEO -->
+        <h3>Video de Piura</h3>
+        <video controls width="100%">
+            <source src="video/piura-video.mp4" type="video/mp4">
+        </video>
+    </section>
+
+    <section id="turismo">
+        <h2>Turismo</h2>
+        <p>Entre sus atractivos destacan Máncora, Colán y Catacaos.</p>
+        
+        <img class="responsiva"
+             
+             sizes="(max-width: 600px) 480px, 800px"
+             src="img/Turismo-en-Piura.jpg" alt="Turismo en Piura">
+
+        <h3>Clima promedio</h3>
+        <table border="1" cellpadding="8" style="width:100%; border-collapse:collapse;">
+            <tr style="background:#ff7f00; color:white;">
+                <th>Mes</th>
+                <th>Temperatura</th>
+            </tr>
+            <tr><td>Enero</td><td>33°</td></tr>
+            <tr><td>Febrero</td><td>34°</td></tr>
+            <tr><td>Marzo</td><td>32°</td></tr>
+        </table>
+
+        <h3>Audio - Canción Criolla</h3>
+        <audio controls>
+            <source src="audio/piura-audio.mp3" type="audio/mp3">
+        </audio>
+    </section>
+
+
+    <aside>
+        <h3 id="tituloDato">Dato curioso</h3>
+
+        <p id="textoDato">
+            ¿Sabías que Piura fue la primera ciudad fundada por los españoles en Sudamérica?
+        </p>
+
+        <div class="caja">🌞</div>
+
+        <button class="boton" id="btnAbrirModal">Más información</button>
+    </aside>
+
+</main>
+
+<footer style="text-align:center; background:#ff7f00; color:white; padding:15px;">
+    &copy; 2025 Ciudad de Piura
+</footer>
+
+
+<div id="overlay"></div>
+
+<div id="modal">
+    <h2 id="modalTitulo">Detalle</h2>
+    <p id="modalTexto">Aquí aparecerá información adicional.</p>
+    <button id="btnCerrar">Cerrar</button>
+</div>
+
+
+<script>
+
+document.getElementById("btnMenu").onclick = () => {
+    const nav = document.querySelector("nav");
+    nav.style.display = (nav.style.display === "flex") ? "none" : "flex";
+};
+
+const overlay = document.getElementById("overlay");
+const modal = document.getElementById("modal");
+
+document.getElementById("btnAbrirModal").onclick = () => {
+
+    let nombre = prompt("¿Cuál es tu nombre?");
+    if (!nombre) nombre = "visitante";
+
+    document.getElementById("modalTitulo").textContent = "Bienvenido, " + nombre;
+    document.getElementById("modalTexto").innerHTML =
+        "Gracias por visitar la página de Piura, " + nombre +
+        ".<br>Aquí tienes información adicional sobre la ciudad.";
+
+    overlay.style.display = "block";
+    modal.style.display = "block";
+};
+
+document.getElementById("btnCerrar").onclick = () => {
+    overlay.style.display = "none";
+    modal.style.display = "none";
+};
+
+overlay.onclick = () => {
+    overlay.style.display = "none";
+    modal.style.display = "none";
+};
+
+</script>
+
+</body>
 </html>

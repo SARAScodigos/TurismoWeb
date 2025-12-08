@@ -1,3 +1,25 @@
+.go-piura{
+  display: flex;
+  justify-content: center;
+  font-size: 48px;
+  font-weight: bold;
+  text-decoration: none !important;
+  padding: 20px;
+  background: #e4b312;
+  width: 300px;
+  color: #fff;
+  border-radius: 12px;
+  margin-top: 20px;
+}
+.go-piura:hover{
+  background: #c9980a;
+  color: #fff;
+  text-decoration: none !important;
+}
+.seccion-piura {
+  display: flex;
+  justify-content: center;
+}
 .navbar {
         background: rgba(255, 255, 255, 0.97);
         box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
